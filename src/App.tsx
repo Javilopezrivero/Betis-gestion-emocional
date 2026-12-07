@@ -41,7 +41,7 @@ export default function App(){
   if(s.error)msg(s.error.message);else setSlots(s.data||[]);
   if(b.error)msg(b.error.message);else setBookings(b.data||[]);
   const profs=(tp.data||[]).map((x:any)=>x.professionals).filter(Boolean) as Professional[];
-  setProfessionals(profs);if(!professional&&profs[0])setProfessional(profs[0].id);
+  setProfessionals(profs);if(!profs.some(x=>x.id===professional))setProfessional(profs[0]?.id||'');
   const ids=[...new Set((b.data||[]).map((x:Booking)=>x.player_id))];
   if(ids.length){const ps=await db.from('profiles').select('*').in('id',ids);if(!ps.error){const map:Record<string,Profile>={};(ps.data||[]).forEach((x:Profile)=>map[x.id]=x);setPeople(map);}}
   if(p.data.role==='super_admin'){const q=await db.from('profiles').select('*').eq('status','pending').order('created_at');if(!q.error)setPending(q.data||[]);}
